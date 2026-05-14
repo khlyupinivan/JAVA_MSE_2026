@@ -267,4 +267,46 @@ public class SmartList<E> extends AbstractList<E> {
         return ((List<E>) data).contains(o);
     }
 
+    @SuppressWarnings("unchecked")
+    @Override
+    public int indexOf(Object o) {
+        if (size == 0) {
+            return -1;
+        }
+        if (size == 1) {
+            return Objects.equals(data, o) ? 0 : -1;
+        }
+        if (size <= 5) {
+            Object[] arr = (Object[]) data;
+            for (int i = 0; i < size; i++) {
+                if (Objects.equals(arr[i], o)) {
+                    return i;
+                }
+            }
+            return -1;
+        }
+        return ((List<E>) data).indexOf(o);
+    }
+
+    @SuppressWarnings("unchecked")
+    @Override
+    public int lastIndexOf(Object o) {
+        if (size == 0) {
+            return -1;
+        }
+        if (size == 1) {
+            return Objects.equals(data, o) ? 0 : -1;
+        }
+        if (size <= 5) {
+            Object[] arr = (Object[]) data;
+            for (int i = size - 1; i >= 0; i--) {
+                if (Objects.equals(arr[i], o)) {
+                    return i;
+                }
+            }
+            return -1;
+        }
+        return ((List<E>) data).lastIndexOf(o);
+    }
+
 }
